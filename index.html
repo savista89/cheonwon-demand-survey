@@ -112,6 +112,7 @@ input:focus{outline:2px solid var(--brand);border-color:transparent}
 
   <div id="applyWrap">
   <div id="loading" class="empty">품목을 불러오는 중...</div>
+  <section id="closedBox" class="hide empty" style="font-weight:700;line-height:1.7;white-space:pre-line"></section>
 
   <div id="main" class="hide">
     <section>
@@ -179,6 +180,11 @@ function maxBuilderQty(){var ids=pickedIds();if(!ids.length)return CFG.maxQty;re
 
 function init(cat){
   CFG.setSize=cat.setSize;CFG.setPrice=cat.setPrice;CFG.maxQty=cat.maxQty;
+  if(cat.closed){
+    $('loading').classList.add('hide');
+    var cb=$('closedBox');cb.classList.remove('hide');cb.textContent=cat.closedMessage||'수요조사 접수가 마감되었습니다.';
+    setView('lookup');return;
+  }
   ITEMS=cat.items;BY={};ITEMS.forEach(function(i){BY[i.id]=i});
   CATS=[];ITEMS.forEach(function(i){if(CATS.indexOf(i.cat)<0)CATS.push(i.cat)});
   $('loading').classList.add('hide');$('main').classList.remove('hide');formShown=true;setView(view);
